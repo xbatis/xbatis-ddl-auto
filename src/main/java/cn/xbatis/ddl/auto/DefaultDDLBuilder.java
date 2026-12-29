@@ -913,6 +913,16 @@ public class DefaultDDLBuilder implements DDLBuilder {
         return sqlList;
     }
 
+    protected void appendDefaultValue(ColumnInfo column, StringBuilder ddl, String defaultValue) {
+        if (isBlank(defaultValue)) {
+            ddl.append("NULL");
+        } else if (column.getJavaType() == String.class && !defaultValue.startsWith("'") && !defaultValue.contains("(")) {
+            ddl.append("'").append(defaultValue).append("'");
+        } else {
+            ddl.append(defaultValue);
+        }
+    }
+
     /**
      * 根据已解析的实体上下文生成单独修改字段默认值的 SQL。
      */
@@ -926,7 +936,9 @@ public class DefaultDDLBuilder implements DDLBuilder {
             ddl.append(" MODIFY (");
             ddl.append(context.dbType.wrap(column.getName()));
             ddl.append(" DEFAULT ");
-            ddl.append(isBlank(defaultValue) ? "NULL" : defaultValue);
+
+            this.appendDefaultValue(column, ddl, defaultValue);
+
             ddl.append(");");
             return ddl.toString();
         }
@@ -982,7 +994,8 @@ public class DefaultDDLBuilder implements DDLBuilder {
             ddl.append(" ALTER TABLE ");
             ddl.append(context.dbType.wrap(tableName));
             ddl.append(" ADD CONSTRAINT DF_").append(tableName).append("_").append(columnName);
-            ddl.append(" DEFAULT ").append(defaultValue);
+            ddl.append(" DEFAULT ");
+            this.appendDefaultValue(column, ddl, defaultValue);
             ddl.append(" FOR ").append(context.dbType.wrap(columnName)).append(";");
         }
         return ddl.toString();
@@ -1741,7 +1754,9 @@ public class DefaultDDLBuilder implements DDLBuilder {
         }
 
         if (!isBlank(columnDefinition.defaultValue())) {
-            ddl.append(" DEFAULT ").append(columnDefinition.defaultValue());
+            ddl.append(" DEFAULT ");
+
+            this.appendDefaultValue(column, ddl, columnDefinition.defaultValue());
         }
 
         if (includePrimaryKey && idColumnCount == 1 && column.isId() && !isInlineSqliteAutoIncrementPrimaryKey(dbType, autoIncrement)) {
