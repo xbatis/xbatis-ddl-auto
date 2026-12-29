@@ -4,12 +4,12 @@
     <parent>
         <groupId>cn.xbatis</groupId>
         <artifactId>xbatis-parent</artifactId>
-        <version>1.10.17</version>
+        <version>1.10.16</version>
         <relativePath/>
     </parent>
     <groupId>cn.xbatis</groupId>
     <artifactId>xbatis-ddl-auto</artifactId>
-    <version>1.0.2</version>
+    <version>1.0.3</version>
     <url>https://gitee.com/xbatis/xbatis-ddl-auto</url>
     <name>
         xbatis DDL自动工具
@@ -20,7 +20,7 @@
         <maven.compiler.target>8</maven.compiler.target>
         <maven.compiler.release>8</maven.compiler.release>
 
-        <xbatis.version>1.10.8</xbatis.version>
+        <xbatis.version>1.10.16</xbatis.version>
         <maven.surefire.version>3.2.5</maven.surefire.version>
         <jacoco.version>0.8.14</jacoco.version>
         <surefire.groups></surefire.groups>
