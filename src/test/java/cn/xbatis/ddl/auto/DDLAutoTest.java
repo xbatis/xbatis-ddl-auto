@@ -4,12 +4,7 @@ import cn.xbatis.core.db.reflect.TableInfo;
 import cn.xbatis.core.db.reflect.Tables;
 import cn.xbatis.core.mybatis.typeHandler.EnumSupport;
 import cn.xbatis.db.IdAutoType;
-import cn.xbatis.db.annotations.ColumnDefinition;
-import cn.xbatis.db.annotations.Index;
-import cn.xbatis.db.annotations.IndexField;
-import cn.xbatis.db.annotations.Table;
-import cn.xbatis.db.annotations.TableDefinition;
-import cn.xbatis.db.annotations.TableId;
+import cn.xbatis.db.annotations.*;
 import db.sql.api.DbType;
 import org.junit.jupiter.api.Test;
 
@@ -18,11 +13,7 @@ import java.sql.*;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
-import java.util.Arrays;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Objects;
-import java.util.UUID;
+import java.util.*;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -992,7 +983,7 @@ class DDLAutoTest {
         @TableId
         private Long id;
 
-        @ColumnDefinition(length = 80, nullable = false)
+        @ColumnDefinition(length = 80, nullable = false, defaultValue = "0")
         private String username;
 
         @ColumnDefinition(precision = 12, scale = 4, defaultValue = "0")

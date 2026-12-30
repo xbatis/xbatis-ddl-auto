@@ -916,7 +916,7 @@ public class DefaultDDLBuilder implements DDLBuilder {
     protected void appendDefaultValue(ColumnInfo column, StringBuilder ddl, String defaultValue) {
         if (isBlank(defaultValue)) {
             ddl.append("NULL");
-        } else if (column.getJavaType() == String.class && !defaultValue.startsWith("'") && !defaultValue.contains("(")) {
+        } else if ((CharSequence.class.isAssignableFrom(column.getJavaType()) || column.getJavaType() == Character.class) && !defaultValue.startsWith("'") && !defaultValue.contains("(")) {
             ddl.append("'").append(defaultValue).append("'");
         } else {
             ddl.append(defaultValue);
